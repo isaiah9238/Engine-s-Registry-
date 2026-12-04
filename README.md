@@ -26,7 +26,8 @@ React, TypeScript, Vite, Three.js / WebGL (cognitive & neural visualization modu
 ## Local Development Setup
 ### Prerequisites * **Node.js** (v20+ recommended) * 
 **pnpm** (`npm install -g pnpm`) * A valid 
-**Gemini API Key** and Firebase project credentials ### 1. Install Dependencies 
+**Gemini API Key** and Firebase project credentials 
+### 1. Install Dependencies 
 ```
 bash pnpm install 
 
