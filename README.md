@@ -23,7 +23,8 @@ React, TypeScript, Vite, Three.js / WebGL (cognitive & neural visualization modu
 **Database & Security:** Google Cloud Firestore (Named DB), Firebase Auth, Firebase App Check (reCAPTCHA Enterprise) * 
 **Package Management:** `pnpm` 
 ---
-## Local Development Setup ### Prerequisites * **Node.js** (v20+ recommended) * 
+## Local Development Setup
+### Prerequisites * **Node.js** (v20+ recommended) * 
 **pnpm** (`npm install -g pnpm`) * A valid 
 **Gemini API Key** and Firebase project credentials ### 1. Install Dependencies 
 ```
