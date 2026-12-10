@@ -1,0 +1,183 @@
+{
+  "id": "xbox-gdk-grok-build",
+  "name": "xbox-gdk-grok-build",
+  "title": "Xbox Game Development with GDK and Grok Build",
+  "description": "Helps developers use Grok Build to inspect and change Xbox and Windows game projects, grounding GDK, engine, services, and publishing guidance in official Xbox documentation.",
+  "version": "1.0.0",
+  "category": "game-development",
+  "status": "draft",
+  "isPublic": true,
+  "securityClearance": "public",
+  "isExecutable": false,
+  "runtime": "in_process",
+  "entrypoint": "xbox-gdk-grok-build.SKILL.md",
+  "tags": [
+    "xbox",
+    "gdk",
+    "game-development",
+    "grok-build",
+    "playfab",
+    "partner-center"
+  ],
+  "sourceReferences": [
+    "https://docs.xbox.com/index.md",
+    "https://docs.xbox.com/build/gdk-and-engines/guides/use-ai-coding-agents-with-the-gdk.md",
+    "https://docs.xbox.com/home/build-first-title/developing-new-titles.md",
+    "https://docs.xbox.com/publishing/game-publishing/tutorial-xbox-managed/overview.md",
+    "docs/grockbuild.md",
+    "User-provided Grok Build getting-started excerpt"
+  ],
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "string",
+        "description": "Specific development question or requested code change."
+      },
+      "targetPlatform": {
+        "type": "string",
+        "enum": [
+          "Xbox console",
+          "Windows PC",
+          "Play Anywhere",
+          "handheld",
+          "unknown"
+        ],
+        "description": "Target platform; use unknown when not established."
+      },
+      "engine": {
+        "type": "string",
+        "enum": [
+          "GDK/custom",
+          "Unreal",
+          "Unity",
+          "Godot",
+          "GameMaker",
+          "other",
+          "unknown"
+        ],
+        "description": "Game engine or implementation type; use unknown when not established."
+      },
+      "grokBuildMode": {
+        "type": "string",
+        "enum": [
+          "GUI",
+          "CLI",
+          "unknown"
+        ],
+        "description": "Whether the user is working in the Grok Build GUI or CLI."
+      }
+    },
+    "required": [
+      "task"
+    ]
+  },
+  "targetCapabilities": [
+    "Route Xbox GDK development tasks to relevant official documentation.",
+    "Guide Grok Build repository inspection, scoped edits, diff review, and local verification.",
+    "Distinguish documented platform requirements from unknowns and environment prerequisites.",
+    "Keep Partner Center publishing and other consequential release actions under explicit user control."
+  ],
+  "parametersList": [
+    {
+      "name": "task",
+      "type": "string",
+      "required": true,
+      "description": "Specific development question or requested code change."
+    },
+    {
+      "name": "targetPlatform",
+      "type": "string",
+      "required": false,
+      "enum": [
+        "Xbox console",
+        "Windows PC",
+        "Play Anywhere",
+        "handheld",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Target platform; use unknown when not established."
+    },
+    {
+      "name": "engine",
+      "type": "string",
+      "required": false,
+      "enum": [
+        "GDK/custom",
+        "Unreal",
+        "Unity",
+        "Godot",
+        "GameMaker",
+        "other",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Game engine or implementation type; use unknown when not established."
+    },
+    {
+      "name": "grokBuildMode",
+      "type": "string",
+      "required": false,
+      "enum": [
+        "GUI",
+        "CLI",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Whether the user is working in the Grok Build GUI or CLI."
+    }
+  ],
+  "examplesList": [
+    {
+      "title": "Make a scoped controller change",
+      "prompt": "In Grok Build, add a controller disconnect message to my Xbox game.",
+      "expectedOutcome": "A minimal, documented code change with available project checks run and platform-specific assumptions called out."
+    },
+    {
+      "title": "Assess an engine integration path",
+      "prompt": "Can I use my Godot project for an Xbox title?",
+      "expectedOutcome": "A version-aware answer based on current Xbox Godot/GDK docs, distinguishing documented support from unknown prerequisites."
+    },
+    {
+      "title": "Prepare a publishing checklist",
+      "prompt": "Get my game ready for Xbox publishing.",
+      "expectedOutcome": "A source-linked Partner Center checklist that identifies authorization-dependent steps and does not upload or publish without confirmation."
+    }
+  ],
+  "verificationGates": [
+    "Confirm or explicitly mark unknown the target platform, engine, and Grok Build mode.",
+    "Ground platform-specific guidance in current official Xbox documentation.",
+    "Verify Grok Build UI and CLI claims against a reliable product-specific source.",
+    "Do not invent APIs, support status, setup requirements, certification requirements, or successful test results.",
+    "Require explicit user confirmation before upload, certification submission, or publishing."
+  ],
+  "referencesList": [
+    {
+      "title": "Xbox Game Development documentation index",
+      "type": "doc",
+      "url": "https://docs.xbox.com/index.md"
+    },
+    {
+      "title": "Use AI coding agents with the GDK",
+      "type": "doc",
+      "url": "https://docs.xbox.com/build/gdk-and-engines/guides/use-ai-coding-agents-with-the-gdk.md"
+    },
+    {
+      "title": "Develop a new GDK title",
+      "type": "doc",
+      "url": "https://docs.xbox.com/home/build-first-title/developing-new-titles.md"
+    },
+    {
+      "title": "Grok Build repository guide",
+      "type": "doc",
+      "url": "docs/grockbuild.md"
+    },
+    {
+      "title": "Grok Build getting-started excerpt",
+      "type": "historical",
+      "description": "User-provided excerpt; UI shortcuts and Cursor Cloud Agent references are not treated as verified Grok Build features."
+    }
+  ],
+  "summaryJson": "{\"schemaVersion\":\"2026.1\",\"skillId\":\"xbox-gdk-grok-build\",\"name\":\"xbox-gdk-grok-build\",\"title\":\"Xbox Game Development with GDK and Grok Build\",\"description\":\"Helps developers use Grok Build to inspect and change Xbox and Windows game projects, grounding GDK, engine, services, and publishing guidance in official Xbox documentation.\",\"category\":\"game-development\",\"version\":\"1.0.0\",\"runtime\":\"in_process\",\"isExecutable\":false,\"securityClearance\":\"public\",\"triggerPreconditions\":[\"User requests Xbox or Windows GDK game-development help while using Grok Build\",\"User asks about GDK engine integration, Xbox services, porting, compatibility, or publishing\"],\"routingKeywords\":[\"xbox\",\"gdk\",\"grok-build\",\"game-development\",\"playfab\",\"partner-center\",\"xbox-services\"],\"parametersSchema\":{\"type\":\"object\",\"properties\":{\"task\":{\"type\":\"string\",\"description\":\"Specific development question or requested code change.\"},\"targetPlatform\":{\"type\":\"string\",\"description\":\"Target platform; use unknown when not established.\"},\"engine\":{\"type\":\"string\",\"description\":\"Game engine or implementation type; use unknown when not established.\"},\"grokBuildMode\":{\"type\":\"string\",\"description\":\"Whether the user is working in the Grok Build GUI or CLI.\"}},\"required\":[\"task\"]},\"dependencies\":{\"systemTools\":[]},\"evaluationRubric\":{\"priority\":1,\"thermodynamicFootprint\":\"low\",\"requiresHumanReview\":true,\"verificationLevel\":\"strict\"},\"bestSuitedFor\":[\"Xbox GDK implementation guidance grounded in official documentation\",\"Grok Build-assisted game-project changes and verification\",\"Source-linked Xbox publishing preparation\"],\"unsuitedFor\":[\"General Grok API usage\",\"Unrelated game-development stacks\",\"Unconfirmed autonomous publishing or certification actions\"]}"
+}

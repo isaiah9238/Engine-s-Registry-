@@ -1,0 +1,86 @@
+{
+ "$defs": {
+  "FileChange": {
+   "properties": {
+    "path": {
+     "description": "Repo-relative POSIX path of the file to write.",
+     "title": "Path",
+     "type": "string"
+    },
+    "language": {
+     "description": "Language tag, e.g. 'python'.",
+     "title": "Language",
+     "type": "string"
+    },
+    "content": {
+     "description": "Full new file content (not a diff).",
+     "title": "Content",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path",
+    "language",
+    "content"
+   ],
+   "title": "FileChange",
+   "type": "object"
+  },
+  "Status": {
+   "enum": [
+    "SUCCESS",
+    "NEEDS_CLARIFICATION",
+    "VALIDATION_FAILED"
+   ],
+   "title": "Status",
+   "type": "string"
+  }
+ },
+ "properties": {
+  "vision": {
+   "description": "Plain-language summary of the intended change.",
+   "title": "Vision",
+   "type": "string"
+  },
+  "status": {
+   "$ref": "#/$defs/Status"
+  },
+  "changes": {
+   "items": {
+    "$ref": "#/$defs/FileChange"
+   },
+   "title": "Changes",
+   "type": "array"
+  },
+  "clarification_question": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Clarification Question"
+  },
+  "failure_reason": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Failure Reason"
+  }
+ },
+ "required": [
+  "vision",
+  "status"
+ ],
+ "title": "OracleResponse",
+ "type": "object"
+}
