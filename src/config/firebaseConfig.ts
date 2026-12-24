@@ -1,7 +1,17 @@
 /**
  * Resilient Firebase Configuration
- * Reads from process.env / secrets with hardcoded fallback to prevent dev server crashes
- * if firebase-applet-config.json is modified or deleted.
+ *
+ * What the Firebase API & keys mean in this app:
+ * - `apiKey` (Firebase Web API Key): Public project identifier used by the browser
+ *   SDK to route requests to Firebase Auth, Cloud Firestore (`skills` and
+ *   `agent_memories` collections), and Cloud Storage (`/skills/{skillId}/`).
+ *   It is NOT a private admin secret — data access is protected by `firestore.rules`
+ *   and Firebase Authentication, not by hiding this Web API key.
+ * - Private credentials (`serviceAccountKey.json`, `GEMINI_API_KEY`, `.env*`) live
+ *   strictly on the server (`server.ts`) and are listed in `.gitignore`.
+ *
+ * Reads from process.env / secrets with fallback defaults to prevent crashes
+ * if firebase-applet-config.json is moved or deleted.
  */
 
 export interface FirebaseAppConfig {

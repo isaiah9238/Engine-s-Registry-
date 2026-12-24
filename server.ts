@@ -280,7 +280,34 @@ function initFirebaseAdmin() {
 
 initFirebaseAdmin();
 
+function checkCriticalWorkspaceFiles(): Array<{ file: string; fix: string }> {
+  const required = [
+    { file: 'package.json', fix: 'Restore valid JSON package.json at project root.' },
+    { file: 'index.html', fix: 'Move index.html back to project root (/).' },
+    { file: 'vite.config.ts', fix: 'Move vite.config.ts back to project root (/).' },
+    { file: 'src/main.tsx', fix: 'Move main.tsx back into src/.' },
+    { file: 'src/App.tsx', fix: 'Move App.tsx back into src/.' },
+    { file: 'src/config/firebaseConfig.ts', fix: 'Move firebaseConfig.ts back into src/config/.' },
+  ];
+  const problems: Array<{ file: string; fix: string }> = [];
+  for (const item of required) {
+    if (!fs.existsSync(path.resolve(process.cwd(), item.file))) {
+      problems.push(item);
+    }
+  }
+  return problems;
+}
+
 async function startServer() {
+  const workspaceProblems = checkCriticalWorkspaceFiles();
+  if (workspaceProblems.length > 0) {
+    console.error('[Workspace Check] Missing or moved files detected:');
+    workspaceProblems.forEach((p) => {
+      console.error(`  - ${p.file}: ${p.fix}`);
+    });
+    console.error('  Run "node scripts/checkWorkspace.mjs" for full diagnostics.');
+  }
+
   const app = express();
 
   const args = process.argv;
@@ -605,8 +632,9 @@ ${context ? `Studio Active Context:\n${JSON.stringify(context, null, 2)}` : ''}`
 
   // Health and System Diagnostics
   app.get('/api/health', (_req: Request, res: Response) => {
+    const workspaceIssues = checkCriticalWorkspaceFiles();
     res.json({
-      status: 'operational',
+      status: workspaceIssues.length === 0 ? 'operational' : 'degraded',
       capabilities: [
         'Vector(768)',
         'AgentMemory',
@@ -621,6 +649,7 @@ ${context ? `Studio Active Context:\n${JSON.stringify(context, null, 2)}` : ''}`
         serviceAccountEmail: adminAppInfo?.clientEmail || null,
         targetDatabase: adminAppInfo?.databaseId || null,
       },
+      workspaceIssues,
     });
   });
 

@@ -27,30 +27,68 @@ React, TypeScript, Vite, Three.js / WebGL (cognitive & neural visualization modu
 ### Prerequisites * **Node.js** (v20+ recommended) * 
 **pnpm** (`npm install -g pnpm`) * A valid 
 **Gemini API Key** and Firebase project credentials 
-### 1. Install Dependencies 
+### 1. Install Dependencies
+```bash
+pnpm install
 ```
-bash pnpm install 
 
-2. Configure Environment Variables
+### 2. Configure Environment Variables
 
-Create a .env.local file in the project root (never commit this file to Git):
+Create a `.env.local` file in the project root (gitignored — never commit secrets):
 
-GEMINI_API_KEY=your_gemini_api_key_here 
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-(Ensure your Firebase config in src/services/firebase.ts points to project gen-lang-client-0573899362 and named database ai-studio-cf7d8c68-3d56-4be3-9582-2d8d0481bcfc.)
+(Firebase client settings in `src/config/firebaseConfig.ts` target project `gen-lang-client-0573899362` and named Firestore database `ai-studio-cf7d8c68-3d56-4be3-9582-2d8d0481bcfc`.)
 
-3. Start the Server
+### 3. Start the Server
 
-pnpm dev 
+```bash
+pnpm dev
+```
 
-The server and Vite frontend will launch on http://localhost:3000.
+The Express API server and Vite frontend launch on `http://localhost:3000`.
 
-Roadmap & Research Extensions
+---
 
-[ ] 768-D Vector Semantic Routing: Index SKILL.md embeddings (gemini-embedding-001) in Firestore for autonomous nearest-neighbor skill discovery at runtime.
+## What the Firebase API Means in This App
 
-[ ] Granular Firestore Security Rules: Enforce allow list and role-based write guards across public vs. private skill namespaces.
+If you are inspecting the Firebase API settings (`src/config/firebaseConfig.ts` and `src/services/firebase.ts`), here is what each piece actually does:
 
-[ ] Cold-Archive Sync: Automated JSON/Markdown snapshot backups to Google Drive.
+- **Cloud Firestore (`skills` & `agent_memories`):** Stores your versioned `SKILL.md` registry entries and persistent 768-D vector agent memories across sessions.
+- **Firebase Authentication:** Identifies signed-in users and admins so Firestore Security Rules (`firestore.rules`) can enforce who is allowed to read, create, edit, or delete records.
+- **Firebase Cloud Storage:** Stores executable skill bundles under `/skills/{skillId}/`.
+- **Firebase Web API Key (`apiKey`) vs. Private Secrets:** The browser Firebase `apiKey` only identifies which Firebase project the client talks to; security is enforced by `firestore.rules` and Firebase Auth. Private server credentials (`GEMINI_API_KEY`, `serviceAccountKey.json`, `client_secret*.json`, `.env*`) stay server-side only and are excluded via `.gitignore`.
 
---- 
+---
+
+## How Agent Memory Works
+
+Gemini models themselves are **stateless** — there is no hidden internal memory store inside the model between requests. Instead, this app provides persistent memory externally:
+
+1. **Write Memory (`agent_memories` collection):** Saving a `semantic`, `episodic`, or `procedural` memory via `src/services/agentMemoryRepository.ts` converts the text into a 768-dimensional embedding (`/api/embed`, with a deterministic local fallback) and stores both the text and vector in Cloud Firestore.
+2. **Recall Memory (Vector Search):** When an agent needs prior context, the query is embedded and matched against stored memories using cosine similarity (`src/services/vectorSearch.ts`).
+3. **Inject into Context:** The top matching memories are passed into the request sent to Gemini so the model can reason over remembered facts, history, and procedures.
+
+---
+
+## Troubleshooting & Moving Files
+
+If you move, rename, or edit files and the applet stops loading, run the built-in zero-dependency health checker:
+
+```bash
+node scripts/checkWorkspace.mjs
+# or, when package.json is valid:
+npm run doctor
+```
+
+It checks for broken `package.json` syntax and missing/moved root files (`index.html`, `server.ts`, `vite.config.ts`, `tsconfig.json`, `src/main.tsx`, `src/App.tsx`, `src/config/firebaseConfig.ts`, `src/services/firebase.ts`) and prints exact step-by-step fix instructions.
+
+---
+
+## Roadmap & Research Extensions
+
+- [ ] 768-D Vector Semantic Routing: Index `SKILL.md` embeddings in Firestore for autonomous nearest-neighbor skill discovery at runtime.
+- [ ] Granular Firestore Security Rules: Enforce allowlist and role-based write guards across public vs. private skill namespaces.
+- [ ] Cold-Archive Sync: Automated JSON/Markdown snapshot backups to Google Drive.

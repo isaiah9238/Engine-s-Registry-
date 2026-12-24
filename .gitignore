@@ -58,3 +58,14 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+.github/dictation.md
+
+# Local scratch, generated exports, backups, & SQLite databases
+gemini-code-*.md
+output.txt
+MyGodHowMany*.txt
+package2.json
+*.bak
+*.db
+*.sqlite
+*.sqlite3
